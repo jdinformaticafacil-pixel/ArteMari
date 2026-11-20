@@ -796,3 +796,31 @@ html.oscuro .tarjeta, html.oscuro .curso, html.oscuro .formulario { box-shadow: 
   .js .revelar, .titulo-animado .palabra { opacity: 1; transform: none; }
   @view-transition { navigation: none; }
 }
+
+/* Regalo, opiniones y aviso de piezas vendidas */
+.regalo { border: 1px solid var(--linea); border-radius: 16px; padding: 14px 18px; background: var(--superficie); }
+.regalo-opcion { display: flex; gap: 12px; align-items: flex-start; cursor: pointer; font-size: 15px; }
+.regalo-opcion input { width: 20px; height: 20px; margin-top: 2px; accent-color: var(--acento); flex: none; }
+.regalo-mensaje { display: flex; flex-direction: column; gap: 6px; margin-top: 12px; }
+.regalo-mensaje[hidden] { display: none; }
+.regalo-mensaje label { font-size: 14px; font-weight: 500; }
+.regalo-mensaje textarea { font: inherit; padding: 12px 14px; border: 1px solid var(--borde); border-radius: 12px; background: var(--crema); color: var(--tinta); resize: vertical; min-height: 64px; }
+.regalo-cuenta { align-self: flex-end; font-size: 13px; color: var(--apagado); }
+.opiniones { padding-top: 72px; }
+.opiniones h2 { font-size: 34px; margin-bottom: 8px; }
+.opiniones-nota { color: var(--apagado); font-size: 15px; margin: 0 0 24px; }
+.opiniones-lista { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 20px; }
+.opinion { margin: 0; background: var(--superficie); border: 1px solid var(--linea); border-radius: 18px; padding: 22px; display: flex; flex-direction: column; gap: 12px; }
+.estrellas { color: var(--acento-texto); letter-spacing: 2px; font-size: 18px; }
+.opinion blockquote { margin: 0; color: var(--tinta); }
+.opinion figcaption { color: var(--apagado); font-size: 14px; }
+.avisame { margin-top: 72px; background: var(--arena); border-radius: 24px; padding: 36px; display: flex; flex-wrap: wrap; gap: 24px 48px; align-items: center; justify-content: space-between; }
+.avisame > div { flex: 1 1 320px; }
+.avisame h2 { font-size: 30px; margin-bottom: 8px; }
+.avisame p { color: var(--apagado); margin: 0; }
+.avisame form { flex: 1 1 360px; display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; }
+.avisame .campo { flex: 1 1 220px; display: flex; flex-direction: column; gap: 6px; }
+.avisame label { font-size: 14px; font-weight: 500; }
+.avisame input { height: 48px; border: 1px solid var(--borde); border-radius: 999px; padding: 0 20px; font: inherit; background: var(--crema); color: var(--tinta); }
+@media (max-width: 640px) { .avisame { padding: 28px 22px; } .avisame form .boton { flex: 1 1 100%; } .opiniones h2 { font-size: 28px; } }
+.cajon-item .cajon-nota { display: block; margin-top: 4px; font-size: 13px; }

@@ -27,7 +27,7 @@
       carrito: 'Carrito', tuCarrito: 'Tu carrito', cerrarCarrito: 'Cerrar carrito', finalizar: 'Finalizar compra',
       notaMuestra: 'Web de muestra: el pago real lo gestionará WooCommerce.',
       vacio: 'Todavía no has añadido nada.', quitar: 'Quitar', art1: '1 artículo', artN: '%n artículos',
-      yaEsta: 'Ya está en tu carrito.', pago: 'Aquí empezaría el pago con WooCommerce.', carritoVacio: 'El carrito está vacío.',
+      yaEsta: 'Ya está en tu carrito.', regalo: 'Regalo', mensajeRegalo: 'Mensaje', pago: 'Aquí empezaría el pago con WooCommerce.', carritoVacio: 'El carrito está vacío.',
       seleccionadas: 'Seleccionadas: ', res1: '1 resultado', resN: '%n resultados',
       visor: 'Visor de fotos', ampliar: 'Ampliar', cerrar: 'Cerrar', anterior: 'Foto anterior', siguiente: 'Foto siguiente',
       errObligatorio: 'Este campo es obligatorio.', errEmail: 'Revisa el correo: parece que falta algo.', errAcepto: 'Necesito que aceptes la política de privacidad para poder responderte.'
@@ -48,7 +48,7 @@
       carrito: 'Cistella', tuCarrito: 'La teva cistella', cerrarCarrito: 'Tanca la cistella', finalizar: 'Finalitza la compra',
       notaMuestra: 'Web de mostra: el pagament real el gestionarà WooCommerce.',
       vacio: 'Encara no has afegit res.', quitar: 'Treu', art1: '1 article', artN: '%n articles',
-      yaEsta: 'Ja és a la teva cistella.', pago: 'Aquí començaria el pagament amb WooCommerce.', carritoVacio: 'La cistella és buida.',
+      yaEsta: 'Ja és a la teva cistella.', regalo: 'Regal', mensajeRegalo: 'Missatge', pago: 'Aquí començaria el pagament amb WooCommerce.', carritoVacio: 'La cistella és buida.',
       seleccionadas: 'Seleccionades: ', res1: '1 resultat', resN: '%n resultats',
       visor: 'Visor de fotos', ampliar: 'Amplia', cerrar: 'Tanca', anterior: 'Foto anterior', siguiente: 'Foto següent',
       errObligatorio: 'Aquest camp és obligatori.', errEmail: 'Revisa el correu: sembla que hi falta alguna cosa.', errAcepto: 'Cal que acceptis la política de privacitat per poder-te respondre.'
@@ -69,7 +69,7 @@
       carrito: 'Cart', tuCarrito: 'Your cart', cerrarCarrito: 'Close cart', finalizar: 'Checkout',
       notaMuestra: 'Demo site: real payments will be handled by WooCommerce.',
       vacio: 'Nothing here yet.', quitar: 'Remove', art1: '1 item', artN: '%n items',
-      yaEsta: 'It’s already in your cart.', pago: 'This is where WooCommerce checkout would start.', carritoVacio: 'Your cart is empty.',
+      yaEsta: 'It’s already in your cart.', regalo: 'Gift', mensajeRegalo: 'Message', pago: 'This is where WooCommerce checkout would start.', carritoVacio: 'Your cart is empty.',
       seleccionadas: 'Selected: ', res1: '1 result', resN: '%n results',
       visor: 'Photo viewer', ampliar: 'Enlarge', cerrar: 'Close', anterior: 'Previous photo', siguiente: 'Next photo',
       errObligatorio: 'This field is required.', errEmail: 'Please check your email address — something seems to be missing.', errAcepto: 'Please accept the privacy policy so I can reply.'
@@ -682,7 +682,8 @@
       listaCajon.innerHTML = '<li class="cajon-vacio">' + T.vacio + '</li>';
     } else {
       listaCajon.innerHTML = lista.map(function (item, i) {
-        return '<li class="cajon-item"><div><b>' + escapar(item.nombre) + '</b><span>' + escapar(item.precio) + '</span></div>' +
+        return '<li class="cajon-item"><div><b>' + escapar(item.nombre) + '</b><span>' + escapar(item.precio) + '</span>' +
+          (item.nota ? '<span class="cajon-nota">' + escapar(item.nota) + '</span>' : '') + '</div>' +
           '<button type="button" class="quitar" data-quitar="' + i + '" aria-label="' + T.quitar + ' ' + escapar(item.nombre) + '">' + T.quitar + '</button></li>';
       }).join('');
     }
@@ -732,7 +733,13 @@
         abrir();
         return;
       }
-      lista.push({ nombre: nombre, precio: anadir.getAttribute('data-precio') || '' });
+      var nota = '';
+      var cajaRegalo = document.getElementById('regalo');
+      if (cajaRegalo && cajaRegalo.checked && anadir.closest('.compra')) {
+        var texto = (document.getElementById('mensaje-regalo').value || '').trim();
+        nota = T.regalo + (texto ? ' · ' + T.mensajeRegalo + ': «' + texto + '»' : '');
+      }
+      lista.push({ nombre: nombre, precio: anadir.getAttribute('data-precio') || '', nota: nota });
       guardar(lista);
       pintar();
       saltar();
@@ -961,4 +968,17 @@
       inicioX = null;
     });
   }
+  /* Regalo: mensaje de la tarjeta */
+  (function () {
+    var caja = document.getElementById('regalo');
+    var bloque = document.getElementById('regalo-mensaje');
+    var texto = document.getElementById('mensaje-regalo');
+    var cuenta = document.getElementById('regalo-n');
+    if (!caja || !bloque || !texto) return;
+    caja.addEventListener('change', function () {
+      bloque.hidden = !caja.checked;
+      if (caja.checked) texto.focus();
+    });
+    texto.addEventListener('input', function () { cuenta.textContent = texto.value.length; });
+  })();
 })();

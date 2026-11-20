@@ -23,7 +23,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <title>Taza «El sabio de la pizarra» · ArteMari</title>
 <meta name="description" content="Taza de cerámica con figura modelada a mano en arcilla polimérica. Pieza única.">
-<link rel="stylesheet" href="style.css?v=19">
+<link rel="stylesheet" href="style.css?v=20">
 </head>
 <body>
 <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -80,6 +80,15 @@
           <a class="boton boton-contorno" href="personalizados.html">¿La quieres a tu medida?</a>
         </div>
 
+        <div class="regalo">
+          <label class="regalo-opcion"><input type="checkbox" id="regalo" data-regalo><span>Es un regalo: envoltorio y tarjeta con tu mensaje (+ [X] €)</span></label>
+          <div class="regalo-mensaje" id="regalo-mensaje" hidden>
+            <label for="mensaje-regalo">Mensaje de la tarjeta</label>
+            <textarea id="mensaje-regalo" maxlength="140" rows="2" placeholder="Escribe aquí tu mensaje"></textarea>
+            <span class="regalo-cuenta"><span id="regalo-n">0</span>/140</span>
+          </div>
+        </div>
+
         <dl class="datos">
           <div><dt>Materiales</dt><dd>Cerámica y arcilla polimérica</dd></div>
           <div><dt>Medidas</dt><dd>[ALTO × DIÁMETRO] cm</dd></div>
@@ -93,6 +102,30 @@
         </div>
       </div>
     </div>
+
+    <section class="opiniones" aria-labelledby="opiniones-t">
+      <h2 id="opiniones-t" class="revelar">Opiniones de quienes ya tienen una pieza</h2>
+      <p class="opiniones-nota">Así se verán las reseñas reales, con la foto del pedido recibido. De momento son huecos de ejemplo, sin opiniones.</p>
+      <div class="opiniones-lista escalonado">
+        <figure class="opinion revelar"><div class="estrellas" role="img" aria-label="5 de 5 estrellas"><span aria-hidden="true">★★★★★</span></div><blockquote>[Texto de la reseña de un cliente real]</blockquote><figcaption>[Nombre del cliente] · [Ciudad]</figcaption></figure>
+        <figure class="opinion revelar"><div class="estrellas" role="img" aria-label="5 de 5 estrellas"><span aria-hidden="true">★★★★★</span></div><blockquote>[Texto de la reseña de un cliente real]</blockquote><figcaption>[Nombre del cliente] · [Ciudad]</figcaption></figure>
+        <figure class="opinion revelar"><div class="estrellas" role="img" aria-label="5 de 5 estrellas"><span aria-hidden="true">★★★★★</span></div><blockquote>[Texto de la reseña de un cliente real]</blockquote><figcaption>[Nombre del cliente] · [Ciudad]</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="avisame revelar" aria-labelledby="avisame-t">
+      <div>
+        <h2 id="avisame-t">¿Te gustó «La jardinera»?</h2>
+        <p>Ya tiene dueño, pero puedo modelar otra parecida. Déjame tu correo y te aviso si preparo una nueva tanda.</p>
+      </div>
+      <form data-demo="¡Gracias! En la web real quedarías en la lista de aviso.">
+        <div class="campo">
+          <label for="correo-aviso">Tu correo electrónico</label>
+          <input id="correo-aviso" type="email" placeholder="nombre@correo.com" required>
+        </div>
+        <button class="boton boton-oscuro" type="submit" style="border: 0; height: 48px">Avísame</button>
+      </form>
+    </section>
 
     <div class="relacionados">
       <h2 class="revelar">También te puede gustar</h2>
@@ -129,10 +162,10 @@
       <div class="pie-col"><b>Ayuda</b><a href="legal.html#condiciones">Envíos y devoluciones</a><a href="index.html#preguntas">Cuidados de la pieza</a><a href="index.html#preguntas">Preguntas frecuentes</a><a href="sobre.html">Sobre mí</a><a href="contacto.html">Contacto</a></div>
       <div class="pie-col"><b>Legal</b><a href="legal.html#aviso-legal">Aviso legal</a><a href="legal.html#privacidad">Política de privacidad</a><a href="legal.html#cookies">Cookies</a><a href="legal.html#condiciones">Condiciones de venta</a></div>
     </div>
-    <div class="pie-copy">© 2026 [NOMBRE DE LA MARCA]. Todos los derechos reservados. · Web de muestra<nav class="idiomas" aria-label="Idioma"><a href="producto.html" lang="es" hreflang="es" aria-current="true">Español</a> · <a href="ca/producto.html" lang="ca" hreflang="ca">Català</a> · <a href="en/producto.html" lang="en" hreflang="en">English</a></nav></div>
+    <div class="pie-copy">© 2026 ArteMari. Todos los derechos reservados. · Web de muestra<nav class="idiomas" aria-label="Idioma"><a href="producto.html" lang="es" hreflang="es" aria-current="true">Español</a> · <a href="ca/producto.html" lang="ca" hreflang="ca">Català</a> · <a href="en/producto.html" lang="en" hreflang="en">English</a></nav></div>
   </div>
 </footer>
 
-<script src="script.js?v=19"></script>
+<script src="script.js?v=20"></script>
 </body>
 </html>

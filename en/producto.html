@@ -23,7 +23,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <title>“The Blackboard Sage” mug · ArteMari</title>
 <meta name="description" content="Ceramic mug with a hand-sculpted polymer clay figure. One of a kind.">
-<link rel="stylesheet" href="../style.css?v=19">
+<link rel="stylesheet" href="../style.css?v=20">
 </head>
 <body>
 <a class="saltar" href="#contenido">Skip to content</a>
@@ -80,6 +80,15 @@
           <a class="boton boton-contorno" href="personalizados.html">Want one made for you?</a>
         </div>
 
+        <div class="regalo">
+          <label class="regalo-opcion"><input type="checkbox" id="regalo" data-regalo><span>It’s a gift: wrapping and a card with your message (+ [X] €)</span></label>
+          <div class="regalo-mensaje" id="regalo-mensaje" hidden>
+            <label for="mensaje-regalo">Card message</label>
+            <textarea id="mensaje-regalo" maxlength="140" rows="2" placeholder="Write your message here"></textarea>
+            <span class="regalo-cuenta"><span id="regalo-n">0</span>/140</span>
+          </div>
+        </div>
+
         <dl class="datos">
           <div><dt>Materials</dt><dd>Ceramic and polymer clay</dd></div>
           <div><dt>Size</dt><dd>[HEIGHT × DIAMETER] cm</dd></div>
@@ -93,6 +102,30 @@
         </div>
       </div>
     </div>
+
+    <section class="opiniones" aria-labelledby="opiniones-t">
+      <h2 id="opiniones-t" class="revelar">What people with a piece say</h2>
+      <p class="opiniones-nota">This is how real reviews will look, with a photo of the order received. For now these are example slots, with no reviews yet.</p>
+      <div class="opiniones-lista escalonado">
+        <figure class="opinion revelar"><div class="estrellas" role="img" aria-label="5 out of 5 stars"><span aria-hidden="true">★★★★★</span></div><blockquote>[Text of a real customer’s review]</blockquote><figcaption>[Customer name] · [City]</figcaption></figure>
+        <figure class="opinion revelar"><div class="estrellas" role="img" aria-label="5 out of 5 stars"><span aria-hidden="true">★★★★★</span></div><blockquote>[Text of a real customer’s review]</blockquote><figcaption>[Customer name] · [City]</figcaption></figure>
+        <figure class="opinion revelar"><div class="estrellas" role="img" aria-label="5 out of 5 stars"><span aria-hidden="true">★★★★★</span></div><blockquote>[Text of a real customer’s review]</blockquote><figcaption>[Customer name] · [City]</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="avisame revelar" aria-labelledby="avisame-t">
+      <div>
+        <h2 id="avisame-t">Did you like “The Gardener”?</h2>
+        <p>It already has an owner, but I can sculpt a similar one. Leave me your email and I’ll let you know if I make a new batch.</p>
+      </div>
+      <form data-demo="Thank you! On the real site you would be on the notification list.">
+        <div class="campo">
+          <label for="correo-aviso">Your email address</label>
+          <input id="correo-aviso" type="email" placeholder="name@email.com" required>
+        </div>
+        <button class="boton boton-oscuro" type="submit" style="border: 0; height: 48px">Notify me</button>
+      </form>
+    </section>
 
     <div class="relacionados">
       <h2 class="revelar">You might also like</h2>
@@ -129,10 +162,10 @@
       <div class="pie-col"><b>Help</b><a href="legal.html#condiciones">Shipping and returns</a><a href="index.html#preguntas">Caring for your piece</a><a href="index.html#preguntas">FAQ</a><a href="sobre.html">About me</a><a href="contacto.html">Contact</a></div>
       <div class="pie-col"><b>Legal</b><a href="legal.html#aviso-legal">Legal notice</a><a href="legal.html#privacidad">Privacy policy</a><a href="legal.html#cookies">Cookies</a><a href="legal.html#condiciones">Terms of sale</a></div>
     </div>
-    <div class="pie-copy">© 2026 [BRAND NAME]. All rights reserved. · Demo site<nav class="idiomas" aria-label="Language"><a href="../producto.html" lang="es" hreflang="es">Español</a> · <a href="../ca/producto.html" lang="ca" hreflang="ca">Català</a> · <a href="producto.html" lang="en" hreflang="en" aria-current="true">English</a></nav></div>
+    <div class="pie-copy">© 2026 ArteMari. All rights reserved. · Demo site<nav class="idiomas" aria-label="Language"><a href="../producto.html" lang="es" hreflang="es">Español</a> · <a href="../ca/producto.html" lang="ca" hreflang="ca">Català</a> · <a href="producto.html" lang="en" hreflang="en" aria-current="true">English</a></nav></div>
   </div>
 </footer>
 
-<script src="../script.js?v=19"></script>
+<script src="../script.js?v=20"></script>
 </body>
 </html>
