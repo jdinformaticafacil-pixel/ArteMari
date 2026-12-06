@@ -1,4 +1,4 @@
-/* ArteMari — interactividad de la web de muestra */
+/* La Kaprichosa — interactividad de la web de muestra */
 (function () {
   'use strict';
 
