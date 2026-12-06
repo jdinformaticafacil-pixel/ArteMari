@@ -844,3 +844,8 @@ html.oscuro .tarjeta, html.oscuro .curso, html.oscuro .formulario { box-shadow: 
 .migas a, a.enlace { display: inline-flex; align-items: center; min-height: 44px; }
 .pie-col { gap: 0; }
 .segmentado button, .restablecer { min-height: 44px; }
+
+/* Franja corta de cursos en la portada */
+.franja-curso { padding: 40px 0; }
+.franja-curso .contenedor { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 32px; padding-top: 24px; padding-bottom: 24px; border-top: 1px solid var(--borde); border-bottom: 1px solid var(--borde); }
+.franja-curso strong { font-family: var(--serif); font-size: 22px; font-weight: 600; margin-right: 8px; }
