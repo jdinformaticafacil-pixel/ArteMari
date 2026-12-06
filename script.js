@@ -145,7 +145,7 @@
   whatsapp.href = 'https://wa.me/' + WHATSAPP_NUMERO + '?text=' + encodeURIComponent(WHATSAPP_MENSAJE);
   whatsapp.target = '_blank';
   whatsapp.rel = 'noopener';
-  whatsapp.setAttribute('aria-label', T.whatsAria);
+  whatsapp.setAttribute('aria-label', T.hablamos + ' ' + T.whatsAria);
   whatsapp.innerHTML =
     '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
     '<path d="M20 11.5a8 8 0 0 1-11.8 7L4 20l1.5-4.1A8 8 0 1 1 20 11.5z"/>' +
@@ -691,6 +691,15 @@
     document.querySelectorAll('.contador').forEach(function (c) {
       c.textContent = lista.length;
       c.classList.toggle('activo', lista.length > 0);
+      var bt = c.parentNode;
+      if (bt && bt.classList && bt.classList.contains('boton-carrito') && !bt.querySelector('.solo-lectores')) {
+        var txt = document.createElement('span');
+        txt.className = 'solo-lectores';
+        txt.textContent = bt.getAttribute('aria-label') || '';
+        bt.removeAttribute('aria-label');
+        c.removeAttribute('aria-hidden');
+        bt.insertBefore(txt, c);
+      }
     });
   }
 
@@ -980,5 +989,41 @@
       if (caja.checked) texto.focus();
     });
     texto.addEventListener('input', function () { cuenta.textContent = texto.value.length; });
+  })();
+  /* ---------- Fichas de pieza (producto.html?pieza=...) ---------- */
+  (function () {
+    var PIEZAS = {"grogu": {"img": "grogu-cuerpo", "es": ["Figura «Grogu»", "Pieza única · Disponible", "Figura de Grogu modelada a mano en arcilla polimérica, con su túnica rosada y los brazos abiertos.", "Figura de Grogu modelada en arcilla"], "ca": ["Figura «Grogu»", "Peça única · Disponible", "Figura de Grogu modelada a mà en argila polimèrica, amb la seva túnica rosada i els braços oberts.", "Figura de Grogu modelada en argila"], "en": ["“Grogu” figure", "One-of-a-kind · Available", "Hand-sculpted polymer clay figure of Grogu, with his pink robe and open arms.", "Grogu figure sculpted in clay"]}, "dama": {"img": "dama-sombrero-rosa", "es": ["Broche «La dama del sombrero»", "Pieza única · Disponible", "Retrato en relieve de una dama con sombrero adornado de flores y cabello rosa, modelado a mano en arcilla polimérica.", "Figura de una dama con sombrero rosa en arcilla"], "ca": ["Agulla «La dama del barret»", "Peça única · Disponible", "Retrat en relleu d'una dama amb barret adornat de flors i cabell rosa, modelat a mà en argila polimèrica.", "Figura d'una dama amb barret rosa en argila"], "en": ["“Lady with the Hat” piece", "One-of-a-kind · Available", "Relief portrait of a lady with a flower-trimmed hat and pink hair, hand-sculpted in polymer clay.", "Clay figure of a lady with a pink hat"]}, "arlequin": {"img": "arlequin-lila", "es": ["Figura «El arlequín lila»", "Pieza única · Disponible", "Arlequín de pelo lila rizado y gorro plateado, con gola de volantes, modelado a mano en arcilla polimérica.", "Figura de arlequín con pelo lila en arcilla"], "ca": ["Figura «L'arlequí lila»", "Peça única · Disponible", "Arlequí de cabell lila arrissat i gorra platejada, amb gorgera de volants, modelat a mà en argila polimèrica.", "Figura d'arlequí amb cabell lila en argila"], "en": ["“The Lilac Harlequin” figure", "One-of-a-kind · Available", "Harlequin with curly lilac hair and a silver cap, with a ruffled collar, hand-sculpted in polymer clay.", "Clay harlequin figure with lilac hair"]}, "gata": {"img": "gata-negra", "es": ["Figura «La gata negra»", "Pieza única · Disponible", "Retrato de una gata enmascarada de larga melena clara, modelado a mano en arcilla polimérica.", "Figura de una gata negra en arcilla"], "ca": ["Figura «La gata negra»", "Peça única · Disponible", "Retrat d'una gata emmascarada de llarga cabellera clara, modelat a mà en argila polimèrica.", "Figura d'una gata negra en argila"], "en": ["“The Black Cat” figure", "One-of-a-kind · Available", "Portrait of a masked cat-woman with long pale hair, hand-sculpted in polymer clay.", "Clay figure of a black cat"]}};
+    var m = /[?&]pieza=([a-z]+)/.exec(location.search);
+    var p = m && PIEZAS[m[1]];
+    var h1 = document.querySelector('.ficha h1');
+    if (!p || !h1) return;
+    var t = p[IDIOMA] || p.es, base = (IDIOMA === 'es' ? '' : '../') + 'galeria/' + p.img;
+    var set = function (sel, fn) { var e = document.querySelector(sel); if (e) fn(e); };
+    h1.textContent = t[0];
+    document.title = t[0] + ' · La Kaprichosa';
+    set('.descripcion', function (e) { e.textContent = t[2]; });
+    set('.ficha .etiqueta', function (e) { e.textContent = t[1]; });
+    set('[data-carrito]', function (e) { e.setAttribute('data-nombre', t[0]); });
+    set('.migas', function (e) {
+      e.lastChild.nodeValue = ' / ' + t[0];
+      var a = e.querySelectorAll('a')[1];
+      if (a) { a.href = 'tienda.html?filtro=figuras'; a.textContent = {es: 'Figuras', ca: 'Figures', en: 'Figures'}[IDIOMA]; }
+    });
+    var imgs = document.querySelectorAll('.ficha .galeria img');
+    imgs.forEach(function (i) {
+      i.src = base + '.jpg';
+      i.srcset = base + '-480.webp 480w, ' + base + '-800.webp 800w, ' + base + '-1050.webp 1050w';
+      i.alt = t[3];
+      i.style.objectPosition = '50% 50%';
+    });
+    document.querySelectorAll('.miniaturas button').forEach(function (b, i) {
+      b.setAttribute('data-pos', '50% 50%');
+      if (i > 0) b.hidden = true;
+    });
+    set('.miniaturas', function (e) { e.hidden = true; });
+    set('.datos', function (e) {
+      var dd = e.querySelectorAll('dd');
+      if (dd[0]) dd[0].textContent = {es: 'Arcilla polimérica', ca: 'Argila polimèrica', en: 'Polymer clay'}[IDIOMA];
+    });
   })();
 })();

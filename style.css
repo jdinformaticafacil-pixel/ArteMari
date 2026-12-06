@@ -834,3 +834,13 @@ html.oscuro .tarjeta, html.oscuro .curso, html.oscuro .formulario { box-shadow: 
   .muestrario { grid-template-columns: repeat(2, 1fr); gap: 12px; }
   .muestrario .video-ficha { grid-column: span 2; grid-row: auto; aspect-ratio: 4 / 5; }
 }
+
+/* Objetivos táctiles de al menos 44 px */
+.icono-btn { flex-shrink: 0; min-width: 44px; }
+.logo { display: inline-flex; align-items: center; min-height: 44px; }
+.pie-marca .logo { min-height: 0; }
+.pie-col a, .idiomas a { display: inline-flex; align-items: center; min-height: 44px; }
+.idiomas a { min-width: 44px; justify-content: center; padding: 0 6px; }
+.migas a, a.enlace { display: inline-flex; align-items: center; min-height: 44px; }
+.pie-col { gap: 0; }
+.segmentado button, .restablecer { min-height: 44px; }
